@@ -211,6 +211,14 @@
   .focus__num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent-ink)}
   .focus__card h3{font-size:20px;margin:9px 0 9px;letter-spacing:-.01em}
   .focus__card p{color:var(--ink-soft);font-size:14px;line-height:1.5;margin:0}
+  .focus__card--lead{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--panel);display:flex;flex-direction:column}
+  .focus__card--lead h3{color:var(--accent-ink)}
+  .focus__card--lead p{color:var(--ink)}
+  .focus__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .focus__tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:2px 8px;line-height:1.2}
+  .focus__link{align-self:flex-start;margin-top:14px;background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+  .focus__link:hover{text-decoration-color:var(--accent)}
+  .focus__link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
   .papers-head{margin-top:clamp(40px,6vw,64px)}
   .papers-head__title{font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
   .papers-head p{margin-top:10px;color:var(--ink-soft);font-size:16px}
@@ -494,12 +502,12 @@
         <div class="k">
           <div class="eyebrow"><span class="sec-num">02 / </span>Research</div>
           <h2>Areas of Focus</h2>
-          <p>My research lies at the interface of operations, finance, and economics, with a focus on the economic and social implications of emerging technologies. It spans six connected themes.</p>
+          <p>My research lies at the interface of operations, finance, and economics, with a focus on the economic and social implications of emerging technologies. It spans six connected themes, with generative AI as my current focus.</p>
         </div>
       </div>
 
       <div class="focus reveal">
-        <div class="focus__card"><div class="focus__num">01</div><h3>Generative AI</h3><p>Economics of GenAI, organizational adoption, AI agents, agentic commerce, and the AI supply chain.</p></div>
+        <div class="focus__card focus__card--lead"><div class="focus__top"><div class="focus__num">01</div><span class="focus__tag">Current focus</span></div><h3>Generative AI</h3><p>Economics of GenAI, organizational adoption, AI agents, agentic commerce, and the AI supply chain.</p><button class="focus__link" type="button" data-focus-topic="genai">See the <span id="genaiCount"></span> papers &rarr;</button></div>
         <div class="focus__card"><div class="focus__num">02</div><h3>Blockchain &amp; Crypto</h3><p>Smart contracts, asset tokenization, crypto markets, Web3, DAOs, and DeFi.</p></div>
         <div class="focus__card"><div class="focus__num">03</div><h3>Supply Chain Finance</h3><p>Reverse factoring, trade finance, deep-tier SCF, and sustainable SCF.</p></div>
         <div class="focus__card"><div class="focus__num">04</div><h3>FinTech</h3><p>FinTech lending, open banking, social trading, and market microstructure.</p></div>
@@ -979,6 +987,8 @@ function buildFilters(){
   wrap.querySelectorAll(".chip").forEach(ch=>{
     ch.addEventListener("click",()=>{ setTopic(ch.dataset.topic||null); });
   });
+  const gc = document.getElementById("genaiCount"); if(gc) gc.textContent = counts.genai;
+  document.querySelectorAll("[data-focus-topic]").forEach(b=>b.addEventListener("click",()=>{setTopic(b.dataset.focusTopic);document.getElementById("controls").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});}));
   // about-section topic legend
   const at = document.getElementById("aboutTopics");
   if(at) at.innerHTML = TOPICS.map(t=>`<button class="ptag" data-topic="${t.key}" style="--tc:var(${t.v})" type="button"><span class="cdot"></span>${esc(t.label)} <span style="color:var(--ink-faint)">${counts[t.key]}</span></button>`).join("");
