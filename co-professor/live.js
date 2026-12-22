@@ -114,12 +114,16 @@
     var option = routeOption(route);
     if (option) { projectType.value = option.value; clearProblem(projectType); }
   }
+  // Two project types share a broader starting point in the brief tool.
+  var BRIEF_ROUTE = { "workflow-group": "workflow", lean: "analytical" };
+  function chosenRoute() {
+    var option = projectType && projectType.options[projectType.selectedIndex];
+    return (option && option.getAttribute("data-route")) || "";
+  }
   // While the brief goes with the request, the form's project type follows the brief's
-  // starting point (a small-group workflow session keeps its own type).
+  // starting point, unless the chosen type already belongs to it.
   function followBrief(route) {
-    var current = projectType && projectType.options[projectType.selectedIndex];
-    if (current && current.getAttribute("data-route") === "workflow-group" && route === "workflow") return;
-    preselect(route);
+    if (BRIEF_ROUTE[chosenRoute()] !== route) preselect(route);
   }
   all("[data-preselect]").forEach(function (link) {
     link.addEventListener("click", function () { preselect(link.getAttribute("data-preselect")); });
@@ -127,10 +131,12 @@
 
   /* Project brief tool */
 
-  // The tool sits in a closed accordion; links to it open it.
-  var briefDetails = document.getElementById("brief");
-  var openBrief = function () { if (briefDetails && "open" in briefDetails) briefDetails.open = true; };
-  all('a[href="#brief"]').forEach(function (link) { link.addEventListener("click", openBrief); });
+  // Links to an accordion on this page (the brief tool, the Lean proof check) open it,
+  // also when the address already names it.
+  all('a[href^="#"]').forEach(function (link) {
+    var target = document.getElementById(link.getAttribute("href").slice(1));
+    if (target && target.tagName === "DETAILS") link.addEventListener("click", function () { target.open = true; });
+  });
 
   // An address that names an accordion, or something inside one, opens it: #brief, and
   // links such as ../#inside-review from the example report page.
@@ -333,9 +339,8 @@
     // "Build a project brief first" in the form starts the tool on the chosen project type.
     var toBrief = document.getElementById("to-brief");
     if (toBrief && projectType) toBrief.addEventListener("click", function () {
-      var option = projectType.options[projectType.selectedIndex];
-      var route = option && option.getAttribute("data-route");
-      if (route && ROUTES[route] && route !== activeRoute) changeRoute(route);
+      var route = BRIEF_ROUTE[chosenRoute()] || chosenRoute();
+      if (ROUTES[route] && route !== activeRoute) changeRoute(route);
     });
 
     composer.hidden = false;

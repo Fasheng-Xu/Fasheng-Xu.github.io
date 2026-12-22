@@ -19,8 +19,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1f3f6'/%3E%3Ctext x='12' y='48' font-family='Georgia,serif' font-size='48' fill='%23244ed1'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="live.css?v=f6deed6ea4">
-  <script src="live.js?v=dde5029482" defer></script>
+  <link rel="stylesheet" href="live.css?v=82b2de9959">
+  <script src="live.js?v=2ed466e0c1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,7 @@
         <div class="research-prose">
           <article>
             <h3>Go deeper than general feedback.</h3>
-            <p>For analytical work, examine assumptions, proofs, comparative statics and numerical results. For empirical work, examine research design, identification, measurement, robustness and interpretation.</p>
+            <p>For analytical work, examine assumptions, proofs, comparative statics and numerical results. Your main results can also go through a <a href="#lean-check">Lean proof check</a>. For empirical work, examine research design, identification, measurement, robustness and interpretation.</p>
             <p class="research-scope">Every project starts as a pilot. For analytical papers in LaTeX, the pilot uses our Readiness Review engine, which runs end to end today. For empirical papers, proposals and other projects, we agree on the approach with you first.</p>
           </article>
           <article>
@@ -244,6 +244,94 @@
     </div>
   </section>
 
+  <!-- Optional: Lean proof check. To drop it, follow "The Lean proof check" in site/README.md. -->
+  <section class="lean-chapter chapter" id="lean-check" aria-labelledby="lean-title">
+    <div class="page-width">
+      <div class="lean-top">
+        <div class="lean-intro">
+          <p class="lean-label"><b>Lean proof check</b> <span>Optional add-on to a paper review</span></p>
+          <h2 id="lean-title"><em>Lean</em> checks every step.<br>You see every condition.</h2>
+          <p class="chapter-intro">Lean is a proof assistant: software that accepts a proof only when every step follows. For up to three results you choose, AI agents write each statement in Lean and look for a proof or a counterexample. Lean does the checking, so a proof never rests on an AI's word.</p>
+          <p class="lean-limit"><b>What Lean cannot tell you</b> is whether the statement says what your paper says. So a fresh agent or a person, who wrote neither the statement nor the proof, compares the two. The report says who.</p>
+          <dl class="run-stats lean-stat">
+            <div><dt>Results in four published economics papers that had a counterexample when read as printed, typically because a technical or boundary condition was left unstated <span class="stat-source">Song et al., arXiv 2612.23709, 2026</span></dt><dd>18 of 44</dd></div>
+          </dl>
+          <a class="text-action route-link" href="#pilot" data-preselect="lean">Ask about a Lean proof check</a>
+          <p class="lean-price">From $149 for up to three results, added to a paper review pilot.</p>
+        </div>
+        <figure class="lean-demo" aria-labelledby="lean-demo-title">
+          <div class="lean-panel">
+            <div class="lean-bar">
+              <p id="lean-demo-title">One result, checked in Lean</p>
+              <fieldset class="lean-switch">
+                <legend class="visually-hidden">Assumption 1 in the statement</legend>
+                <input type="radio" name="lean-version" id="lean-printed" checked><label for="lean-printed">As printed: <span class="nobreak"><var>b</var> &le; <var>w</var></span></label>
+                <input type="radio" name="lean-version" id="lean-fixed"><label for="lean-fixed">Corrected: <span class="nobreak"><var>b</var> &lt; <var>w</var></span></label>
+              </fieldset>
+            </div>
+            <p class="lean-claim"><b>Proposition 3.</b> The retailer orders more as the buyback price <var>b</var> rises. <span>Assumption 1: <span class="nobreak">0 &le; <var>b</var> &le; <var>w</var></span>, where <var>w</var> is the wholesale price.</span></p>
+            <div class="lean-body">
+              <code class="lean-code">
+                <span class="ln"><span><b>theorem</b> proposition_3</span></span>
+                <span class="ln in"><span>(hF : DemandModel F)</span> <i>-- demand</i></span>
+                <span class="ln in"><span>(hwp : w &lt; p)</span> <i>-- positive margin</i></span>
+                <span class="ln in"><span>(h₀ : 0 &le; b₁)</span> <i>-- Assumption 1</i></span>
+                <span class="ln in"><span>(h₁ : b₁ &lt; b₂)</span> <i>-- b rises</i></span>
+                <span class="ln in is-gap v-printed"><span>(h₂ : b₂ <mark>&le;</mark> w) :</span> <i>-- Assumption 1</i></span>
+                <span class="ln in is-fix v-fixed"><span>(h₂ : b₂ <mark>&lt;</mark> w) :</span> <i>-- corrected</i></span>
+                <span class="ln in"><span><b>∃</b> q₁ q₂,</span> <i>-- two orders exist</i></span>
+                <span class="ln in2"><span>BestOrder F p w b₁ q₁ ∧</span> <i>-- at b₁</i></span>
+                <span class="ln in2"><span>BestOrder F p w b₂ q₂ ∧</span> <i>-- at b₂</i></span>
+                <span class="ln in2"><span>q₁ &lt; q₂</span> <i>-- q₂ is larger</i></span>
+              </code>
+              <div class="lean-answer" aria-live="polite">
+                <div class="lean-replies v-printed">
+                  <h3 class="is-gap">False as stated</h3>
+                  <p class="lean-quote"><code>error: Application type mismatch: The argument h₂ has type <span class="is-gap nobreak">b₂ &le; w</span> but is expected to have type <span class="is-fix nobreak">b₂ &lt; w</span></code></p>
+                  <p>Lean stops at the gap. The proof needs <var>b</var> below <var>w</var>, and Assumption 1 allows them to be equal.</p>
+                  <p class="lean-quote"><code><b>theorem</b> as_printed_is_false : ¬ AsPrinted</code></p>
+                  <p>The gap is real, and the file proves it. At <span class="nobreak"><var>b</var> = <var>w</var></span> an unsold unit costs the retailer nothing, so one more unit always pays and no order is best.</p>
+                </div>
+                <div class="lean-replies v-fixed">
+                  <h3 class="is-fix">Corrected statement: proved</h3>
+                  <p class="lean-quote"><code>'proposition_3' depends on axioms: [propext, Classical.choice, Quot.sound]</code></p>
+                  <p>Every step checks. The proof rests only on Lean's three standard axioms. An open step would add <code>sorryAx</code> to the list.</p>
+                  <p class="lean-quote"><code>warning: Variable name `h₀` is not explicitly referenced.</code></p>
+                  <p>The proof never uses <span class="nobreak">0 &le; <var>b</var></span>. Take that line out and the file still checks, so the result holds without it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>The synthetic paper and its gap come from our <a href="#review-example">illustrative example</a>. We ran the proof in Lean 4.35.0 and quote Lean's messages, shortened. <a href="lean/proposition-3.lean" download>Download the Lean file</a> to run it yourself.</figcaption>
+        </figure>
+      </div>
+      <h3 class="lean-heading">What Lean adds to a careful read</h3>
+      <ul class="lean-features">
+        <li><code>(h₂ : b₂ &lt; w)</code><h4>Every condition is written down.</h4><p>We trace each one to your text, or list it as one you did not state.</p></li>
+        <li><code>theorem</code><h4>Every step is checked.</h4><p>AI agents may write the proof. Lean decides whether each step follows.</p></li>
+        <li><code>sorry</code><h4>Open steps are marked.</h4><p>An unfinished step carries the word <code>sorry</code>, so a gap cannot pass as a proof.</p></li>
+        <li><code>¬ AsPrinted</code><h4>A counterexample is checked too.</h4><p>Lean confirms that it meets the assumptions you stated and breaks the result.</p></li>
+        <li><code>h₀</code><h4>Unused assumptions stand out.</h4><p>Lean flags a condition that the proof never uses. Your result may not need it.</p></li>
+        <li><code>proposition-3.lean</code><h4>Anyone can run it again.</h4><p>You keep the file. Change an assumption and see which proofs still go through.</p></li>
+      </ul>
+      <details class="report-details lean-details" id="lean-answers">
+        <summary><span id="lean-summary">What a Lean proof check returns: one of four answers</span><span class="disclosure-symbol" aria-hidden="true"></span></summary>
+        <div class="report-content lean-returns">
+          <dl>
+            <div><dt>Proved as stated</dt><dd>The conditions in your paper are enough.</dd></div>
+            <div><dt>Proved with a condition</dt><dd>We name the condition we had to add.</dd></div>
+            <div><dt>False as stated</dt><dd>A counterexample that meets your assumptions, and a corrected statement if we can prove one.</dd></div>
+            <div><dt>Not settled</dt><dd>What is proved so far, and the step that blocked the rest.</dd></div>
+          </dl>
+          <div class="lean-scope">
+            <p>You also receive the Lean file, with the versions it needs. The check covers only the results you choose, and it does not certify your paper or say whether its assumptions are realistic. Follow your journal's rules on AI use.</p>
+            <p>We run this as a pilot today, following the founder's own method. It is separate from the Readiness Review engine, which does not use Lean.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section class="teaching-chapter chapter" id="teaching" aria-labelledby="teaching-title">
     <div class="page-width">
       <div class="teaching-heading"><p class="chapter-name"><span class="chapter-num">02 /</span> Teaching</p><h2 id="teaching-title">AI is already in your course.<br>Decide where it belongs.</h2><p class="chapter-intro">Your students use AI on graded work, so take-home assignments no longer show what each student can do alone. Most faculty are learning it on their own, with little time to spare. Our course-design skills and agentic workflows help you decide what students must do themselves, then rebuild the course around that decision. You review everything before it reaches students.</p>
@@ -317,6 +405,7 @@
       <ul class="pricing-list">
         <li><h3>Intro Check</h3><p class="price">Free</p><p class="price-unit">One per paper</p><p class="price-desc">A first look at your title, abstract, introduction and contribution: fit with your target journal or department, and the main risks to address before you submit.</p><p class="price-link"><a class="text-action" href="example/#intro-check">See an example Intro Check</a></p></li>
         <li><h3>Paper review pilot</h3><p class="price">$69</p><p class="price-unit">Per paper, founding price</p><p class="price-desc">A full review of one paper against the published criteria of your target journal, with a prioritized revision plan you carry out. Money-back guarantee if the review is not useful to you.</p><p class="price-link"><a class="text-action" href="example/">See an example report</a></p></li>
+        <li><h3>Lean proof check</h3><p class="price"><span class="price-from">From</span> $149</p><p class="price-unit">Add-on per paper, up to three results</p><p class="price-desc">Added to a paper review pilot: results you choose, written and tested in Lean, a proof assistant. Each comes back proved, refuted with a counterexample or not settled, with every unstated condition listed. Harder proofs are quoted before work starts.</p><p class="price-link"><a class="text-action" href="#lean-check">See Lean check a result</a></p></li>
         <li><h3>Course redesign pilot</h3><p class="price"><span class="price-from">From</span> $149</p><p class="price-unit">Per course; full redesign from $490</p><p class="price-desc">A course AI check is $149: which graded work still shows what students can do on their own, where AI belongs, and a syllabus AI policy. A full redesign, with the activities, assignments and rubrics that follow, is from $490. Department programs are quoted separately.</p></li>
         <li><h3>Agentic workflow coaching</h3><p class="price price-quoted">Quoted</p><p class="price-unit">After a short scoping call</p><p class="price-desc">One-to-one sessions on a project of yours, or a short session for a small group, with the skills and agentic workflows we develop.</p></li>
       </ul>
@@ -351,7 +440,7 @@
               <div class="field"><label for="f-role">Role (optional)</label><select id="f-role" name="role"><option value="">Choose one</option><option>Assistant professor</option><option>Associate professor</option><option>Full professor</option><option>Lecturer or teaching faculty</option><option>Postdoc</option><option>PhD student</option><option>Other</option></select></div>
             </div>
             <div class="field-row">
-              <div class="field"><label for="f-project-type">Project type</label><select id="f-project-type" name="project_type" required><option value="">Choose a project type</option><optgroup label="Research"><option data-route="analytical">An analytical paper (LaTeX)</option><option data-route="empirical">An empirical paper</option><option data-route="funding">A funding proposal</option></optgroup><optgroup label="Teaching"><option data-route="ai-course">A course AI check or redesign for students who use AI</option><option data-route="materials">Lectures, slides and assignments</option><option data-route="course-package">A coherent course package</option><option data-route="simulation">A classroom simulation</option></optgroup><optgroup label="Workflows"><option data-route="workflow">AI workflow guidance for my own work</option><option data-route="workflow-group">A workflow session for a small group</option></optgroup><optgroup label="Other"><option data-route="other">Something else</option></optgroup></select></div>
+              <div class="field"><label for="f-project-type">Project type</label><select id="f-project-type" name="project_type" required><option value="">Choose a project type</option><optgroup label="Research"><option data-route="analytical">An analytical paper (LaTeX)</option><option data-route="lean">An analytical paper with a Lean proof check</option><option data-route="empirical">An empirical paper</option><option data-route="funding">A funding proposal</option></optgroup><optgroup label="Teaching"><option data-route="ai-course">A course AI check or redesign for students who use AI</option><option data-route="materials">Lectures, slides and assignments</option><option data-route="course-package">A coherent course package</option><option data-route="simulation">A classroom simulation</option></optgroup><optgroup label="Workflows"><option data-route="workflow">AI workflow guidance for my own work</option><option data-route="workflow-group">A workflow session for a small group</option></optgroup><optgroup label="Other"><option data-route="other">Something else</option></optgroup></select></div>
               <div class="field"><label for="f-timing">When would you like to start? (optional)</label><select id="f-timing" name="timing"><option value="">Choose one</option><option>Within a month</option><option>In 1 to 3 months</option><option>Later this year</option><option>Just exploring</option></select></div>
             </div>
             <div class="field"><label for="f-target">Target or setting (optional)</label><input id="f-target" name="target" type="text" maxlength="300" aria-describedby="f-target-help"><p class="field-help" id="f-target-help">For example, a journal and department, a funder and call, or a course and student level.</p></div>
@@ -417,9 +506,9 @@
       <div class="question-list">
         <details><summary><span>What can I do on this site today?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>Two things. You can request a pilot with the form above, and you can build a project brief to send with it. The brief tool runs in your browser and sends nothing on its own; the form sends only what you type into it. There are no accounts, uploads or payments on this site. Every project starts as a pilot. For analytical papers in LaTeX, the pilot uses our Readiness Review engine, which runs end to end today. For empirical papers, proposals, teaching and workflow projects, we agree on the approach with you first.</p></details>
         <details><summary><span>What does a pilot involve?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>You describe the project in a few lines. We reply by email to agree on the scope: what you want to resolve, the materials, who can see them and for how long, which AI services are used, the timing, what you receive and the price. Work starts only after you agree. A pilot is one defined project, such as one paper, one proposal, one course AI check or redesign, or a short series of workflow sessions. At the end we ask what was useful and what was not.</p></details>
-        <details><summary><span>How much does a pilot cost?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>The Intro Check is free, one per paper. A paper review pilot is $69 per paper (founding price, with a money-back guarantee if the review is not useful to you). A course AI check is $149 per course, a full course redesign starts at $490, and department programs are quoted separately. Agentic workflow coaching is quoted after a short scoping call. Nothing is charged until we have agreed on the scope; we then send a secure payment link or an invoice. There is no checkout on this page. Some projects depend on AI services that are offered only in the regions their providers support.</p></details>
+        <details><summary><span>How much does a pilot cost?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>The Intro Check is free, one per paper. A paper review pilot is $69 per paper (founding price, with a money-back guarantee if the review is not useful to you). A Lean proof check of up to three results can be added from $149. A course AI check is $149 per course, a full course redesign starts at $490, and department programs are quoted separately. Agentic workflow coaching is quoted after a short scoping call. Nothing is charged until we have agreed on the scope; we then send a secure payment link or an invoice. There is no checkout on this page. Some projects depend on AI services that are offered only in the regions their providers support.</p></details>
         <details><summary><span>How should I handle confidential materials?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>Describe your materials in the request; do not paste or attach them. If a pilot needs files, we agree on how they are shared, who can see them, which AI services process them and when they are deleted, before you send anything. Research help is for authors and authorized collaborators; manuscripts received in confidence for peer review are not accepted. Teaching pilots work from course materials, never student work, grades or rosters.</p></details>
-        <details><summary><span>Who verifies the work and makes the decisions?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>You do. Check proposed revisions, citations, solutions and teaching materials before you use them. Feedback carries uncertainty and does not certify correctness or predict acceptance, and a report can say “not yet”. Co-Professor does not write your paper or proposal; you keep the contribution and the intellectual choices. Follow the AI-use and disclosure rules of your journal, funder and institution.</p></details>
+        <details><summary><span>Who verifies the work and makes the decisions?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>You do. Check proposed revisions, citations, solutions and teaching materials before you use them. Feedback carries uncertainty and does not certify correctness or predict acceptance, and a report can say “not yet”. A proof checked in Lean covers that one statement, not the whole paper. Co-Professor does not write your paper or proposal; you keep the contribution and the intellectual choices. Follow the AI-use and disclosure rules of your journal, funder and institution.</p></details>
         <details><summary><span>Is Co-Professor affiliated with a journal or university?</span><span class="disclosure-symbol" aria-hidden="true"></span></summary><p>No. Co-Professor is independent and is not affiliated with or endorsed by any journal, publisher, society or university. Journal names on this page describe the targets our profiles cover, and feedback draws on what journals publish about their own criteria, not on inside knowledge.</p></details>
       </div>
     </div>

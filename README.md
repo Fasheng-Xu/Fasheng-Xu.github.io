@@ -24,7 +24,8 @@ python3 site/build_static.py --mode live --release \
 ```
 
 Then replace these files in this repository's `co-professor/` folder with the
-contents of `site/dist/live/`: `index.html`, `live.css`, `live.js` and `fonts/`.
+contents of `site/dist/live/`: `index.html`, `live.css`, `live.js`, `example/`,
+`lean/` and `fonts/`.
 Leave `editorial/`, `cinematic/` and `archive/` as they are.
 
 - The page has a pilot request form that posts to Formspree (form `mvkznbry`).

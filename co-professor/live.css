@@ -5,12 +5,13 @@
    reveals with an IntersectionObserver.
    Fonts: STIX Two Text and Instrument Sans, self-hosted, SIL Open Font License 1.1
    (fonts/OFL-STIX-Two-Text.txt and fonts/OFL-Instrument-Sans.txt). JetBrains Mono
-   (fonts/OFL-JetBrains-Mono.txt), used only by example/; this page never sets it, so
-   browsers do not download it here. */
+   (fonts/OFL-JetBrains-Mono.txt), for LaTeX in example/ and for Lean on this page. Lean's
+   symbols come from a second small file, cut from version 2.304 of the same font. */
 
 @font-face { font-family: "STIX Two Text"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("fonts/stix-two-text.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("fonts/instrument-sans.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-symbols.woff2") format("woff2"); unicode-range: U+3BB-3BC, U+2080-2089, U+211D, U+2190, U+2192, U+2194, U+2200, U+2202-2203, U+2208, U+220B, U+221E, U+2227-2228, U+222B, U+2260, U+2264-2265, U+22A2-22A3, U+27E8-27E9; }
 
 /* Tokens */
 :root {
@@ -241,6 +242,111 @@ h4.sheet-running-head { font-weight: 400; }
 @media (forced-colors: active) { .rr-flow > li:not(:last-child)::after { forced-color-adjust: none; background: CanvasText; } }
 @media print { .rr-flow { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .rr-flow > li { break-inside: avoid; } }
 
+/* Optional: Lean proof check, an add-on to the paper review, in a section of its own after Research. To drop it, follow "The Lean proof check" in site/README.md. */
+.lean-chapter { background: var(--canvas); border-top: 1px solid var(--hairline); }
+.lean-top { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 48px clamp(40px, 5vw, 76px); align-items: start; }
+.lean-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 26px; color: var(--ink-soft); font-size: 15px; }
+.lean-label b { color: var(--ink); font-size: 19px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.lean-intro h2 { font-size: clamp(38px, 3.8vw, 56px); }
+.lean-intro h2 em { color: var(--accent); font-style: normal; }
+.lean-intro .chapter-intro { font-size: 17px; }
+.run-stats.lean-stat { grid-template-columns: minmax(0, 1fr); margin-top: 30px; }
+.lean-stat dt { max-width: 52ch; }
+.lean-limit { max-width: 64ch; margin-top: 18px; color: var(--ink-soft); font-size: 17px; line-height: 1.7; }
+.lean-limit b { color: var(--ink); font-weight: 600; }
+.lean-price { margin-top: 12px; color: var(--ink-soft); font-size: 15px; }
+/* The worked example: a dark panel, the one place on this page that sets JetBrains Mono. */
+.lean-panel { --l-ink: #f1f3f6; --l-soft: #bac7dd; --l-note: #9fb1d1; --l-key: #a8bfff; --l-gap: #ffb7ab; --l-fix: #b5ebc8; --l-line: #43536e; --l-gap-fill: #3c3645; --l-fix-fill: #28404f; background: var(--ink); color: var(--l-ink); box-shadow: 0 24px 48px -30px #425776; }
+.lean-panel code, .lean-features code { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; letter-spacing: 0; }
+.lean-panel var { padding-right: .05em; }
+.lean-switch var, .lean-replies var { font-family: var(--font-display); font-size: 1.06em; }
+.lean-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 28px; border-bottom: 1px solid var(--l-line); }
+.lean-bar p { font-size: 16px; font-weight: 600; }
+.lean-switch { display: none; margin: 0; padding: 0; border: 0; }
+.lean-switch input { position: absolute; width: 1px; height: 1px; opacity: .01; }
+.lean-switch label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .35em; min-height: 40px; padding: 8px 16px; border: 1px solid #7083a3; color: var(--l-soft); font-size: 14px; font-weight: 600; cursor: pointer; }
+.lean-switch label + input + label { border-left: 0; }
+.lean-switch input:checked + label { background: var(--l-ink); border-color: var(--l-ink); color: var(--ink); }
+.lean-switch input:focus-visible + label { outline: 2px solid var(--l-key); outline-offset: 3px; }
+.lean-claim { padding: 20px 28px 0; font: 400 19px/1.5 var(--font-display); }
+.lean-claim b { font-weight: 600; }
+.lean-claim span { color: var(--l-soft); }
+.lean-code { display: block; padding-block: 16px 20px; font-size: 14px; line-height: 1.85; }
+.lean-code .ln { display: grid; grid-template-columns: 27ch minmax(0, 1fr); gap: 0 2ch; padding-inline: 28px; }
+.lean-code .in > span { padding-left: 2ch; }
+.lean-code .in2 > span { padding-left: 4ch; }
+.lean-code b, .lean-quote b { color: var(--l-key); font-weight: 400; }
+.lean-code i { color: var(--l-note); font-style: normal; }
+.lean-code mark { background: none; font-weight: 400; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lean-code .is-gap { background: var(--l-gap-fill); box-shadow: inset 4px 0 var(--l-gap); }
+.lean-code .is-fix { background: var(--l-fix-fill); box-shadow: inset 4px 0 var(--l-fix); }
+.lean-code .is-gap mark, .lean-replies .is-gap { color: var(--l-gap); }
+.lean-code .is-fix mark, .lean-replies .is-fix { color: var(--l-fix); }
+.lean-answer { display: grid; border-top: 1px solid var(--l-line); }
+.lean-replies { padding: 20px 28px 28px; }
+.lean-replies h3 { font: 600 18px/1.35 var(--font-text); letter-spacing: -.01em; }
+.lean-replies p { max-width: 62ch; margin-top: 8px; color: var(--l-soft); font-size: 15px; line-height: 1.6; }
+.lean-replies .lean-quote { margin-top: 16px; padding-left: 14px; border-left: 2px solid #7083a3; color: var(--l-ink); font-size: 14px; }
+.lean-replies code { overflow-wrap: anywhere; font-size: 14px; }
+.lean-demo figcaption { margin-top: 18px; }
+/* The switch works without a script. Where a browser lacks :has(), both versions show. */
+@supports selector(:has(*)) {
+  @media screen {
+    .lean-switch { display: flex; }
+    .lean-panel:has(#lean-printed:checked) .ln.v-fixed, .lean-panel:has(#lean-fixed:checked) .ln.v-printed { display: none; }
+    .lean-answer .lean-replies { grid-area: 1 / 1; }
+    .lean-panel:has(#lean-printed:checked) .lean-replies.v-fixed, .lean-panel:has(#lean-fixed:checked) .lean-replies.v-printed { visibility: hidden; }
+  }
+}
+.lean-heading { margin-top: clamp(52px, 5.4vw, 80px); font: 400 clamp(28px, 2.6vw, 36px)/1.15 var(--font-display); letter-spacing: -.025em; }
+.lean-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(30px, 4vw, 60px); margin: 30px 0 0; padding: 0; list-style: none; }
+.lean-features li { padding-top: 20px; border-top: 2px solid var(--accent); }
+.lean-features li > code { display: inline-block; padding: 3px 9px; background: var(--check-fill); color: var(--accent-hover); font-size: 14px; }
+.lean-features h4 { margin-top: 14px; font: 600 17px/1.4 var(--font-text); letter-spacing: -.01em; }
+.lean-features p { margin-top: 6px; color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+.lean-features p code { color: var(--ink); font-size: 14px; }
+.lean-details { margin-top: clamp(48px, 5vw, 72px); }
+.lean-returns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px clamp(40px, 5vw, 76px); align-items: start; padding-top: 6px; }
+.lean-returns dl { border-bottom: 1px solid var(--hairline); }
+.lean-returns dl div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 4px 20px; padding-block: 13px; border-top: 1px solid var(--hairline); }
+.lean-returns dt { color: var(--accent); font-size: 15px; font-weight: 600; line-height: 1.6; }
+.lean-returns dd { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.lean-scope p { max-width: 62ch; color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+.lean-scope p + p { margin-top: 14px; }
+@media (max-width: 1100px) {
+  .lean-top { grid-template-columns: minmax(0, 1fr); }
+  .lean-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* A tablet has room for the statement and Lean's reply side by side, as in Lean's own editor. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .lean-body { display: grid; grid-template-columns: max-content minmax(0, 1fr); border-top: 1px solid var(--l-line); margin-top: 20px; }
+  .lean-code .ln { grid-template-columns: 27ch 19ch; }
+  .lean-answer { border-top: 0; border-left: 1px solid var(--l-line); }
+}
+@media (max-width: 900px) { .lean-returns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .lean-label { margin-bottom: 20px; }
+  .lean-label b { font-size: 16px; }
+  .lean-intro .chapter-intro, .lean-limit { font-size: 16px; }
+  .lean-bar, .lean-claim, .lean-replies, .lean-code .ln { padding-inline: 18px; }
+  .lean-features { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .lean-features li { padding-top: 16px; }
+  .lean-features h4 { margin-top: 10px; }
+}
+@media (max-width: 560px) {
+  .lean-switch { width: 100%; }
+  .lean-switch label { flex: 1; min-height: 44px; }
+  .lean-bar, .lean-claim, .lean-replies, .lean-code .ln { padding-inline: 16px; }
+  .lean-code .ln { display: flex; flex-wrap: wrap; }
+  .lean-code .in > span { padding-left: 1ch; }
+  .lean-code .in2 > span { padding-left: 2ch; }
+  .lean-returns dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .lean-panel { --l-ink: var(--ink); --l-soft: var(--ink-soft); --l-note: var(--ink-soft); --l-key: var(--accent); --l-gap: #a3271b; --l-fix: #1d6b3c; --l-line: var(--hairline); --l-gap-fill: #fff; --l-fix-fill: #fff; background: #fff; border: 1px solid var(--hairline); box-shadow: none; }
+  .lean-features li, .lean-returns dl, .lean-replies, .lean-code { break-inside: avoid; }
+}
+
 /* Teaching */
 .teaching-chapter { background: var(--band); border-top: 1px solid var(--hairline); }
 .teaching-heading { max-width: 850px; }
@@ -290,7 +396,7 @@ h4.sheet-running-head { font-weight: 400; }
 .pricing-chapter { border-top: 1px solid var(--hairline); }
 .pricing-opening { max-width: 900px; }
 .pricing-opening h2 { font-size: clamp(36px, 3.7vw, 54px); }
-.pricing-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px clamp(24px, 2.6vw, 40px); margin: 50px 0 0; padding: 0; list-style: none; }
+.pricing-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 2.6vw, 40px); margin: 50px 0 0; padding: 0; list-style: none; }
 .pricing-list li { display: flex; flex-direction: column; padding-top: 20px; border-top: 2px solid var(--accent); }
 .pricing-list h3 { font: 600 16px/1.35 var(--font-text); letter-spacing: -.005em; }
 .pricing-list .price { margin-top: 14px; color: var(--ink); font: 400 clamp(40px, 3.4vw, 50px)/1.05 var(--font-display); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
